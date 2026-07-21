@@ -1,0 +1,119 @@
+.topButton {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+
+  display: grid;
+  width: 58px;
+  height: 58px;
+
+  place-items: center;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  color: #765936;
+  background: rgba(255, 253, 249, 0.76);
+
+  box-shadow:
+    0 18px 48px rgba(55, 39, 24, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(20px) scale(0.92);
+
+  pointer-events: none;
+  cursor: pointer;
+
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease,
+    transform 240ms ease,
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translateY(0) scale(1);
+
+  pointer-events: auto;
+}
+
+.topButton span {
+  display: block;
+
+  font-size: 1.1rem;
+  line-height: 1;
+
+  transition: transform 180ms ease;
+}
+
+.topButton:hover {
+  color: #ffffff;
+
+  border-color: #b68a45;
+  background: #b68a45;
+
+  box-shadow:
+    0 22px 54px rgba(55, 39, 24, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+
+  transform: translateY(-3px) scale(1);
+}
+
+.topButton:hover span {
+  transform: translateY(-3px);
+}
+
+.topButton:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.topButton:focus-visible {
+  outline: 2px solid #b68a45;
+  outline-offset: 4px;
+}
+
+@media (max-width: 820px) {
+  .topButton {
+    right: 16px;
+    bottom: 16px;
+
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 520px) {
+  .topButton {
+    right: 12px;
+    bottom: 12px;
+
+    width: 50px;
+    height: 50px;
+  }
+
+  .topButton span {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topButton,
+  .topButton span {
+    transition: none;
+  }
+}

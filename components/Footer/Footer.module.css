@@ -1,0 +1,665 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+
+  padding: 28px 24px 24px;
+
+  color: #fffaf3;
+
+  background:
+    radial-gradient(
+      circle at 82% 15%,
+      rgba(191, 147, 77, 0.22),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(255, 255, 255, 0.06),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #30261f 0%,
+      #453527 48%,
+      #2c221b 100%
+    );
+
+  isolation: isolate;
+}
+
+.footer::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  content: "";
+
+  opacity: 0.28;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+}
+
+.container {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+}
+
+.main {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 1.25fr)
+    minmax(150px, 0.55fr)
+    minmax(190px, 0.72fr)
+    minmax(260px, 0.9fr);
+
+  gap: clamp(28px, 5vw, 68px);
+
+  padding: clamp(42px, 6vw, 72px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 36px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.035)
+    );
+
+  box-shadow:
+    0 30px 90px rgba(13, 9, 6, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+}
+
+/* Marke */
+
+.brand {
+  align-self: start;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logoMark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+
+  place-items: center;
+
+  border: 1px solid rgba(226, 193, 132, 0.55);
+  border-radius: 50%;
+
+  color: #e5c38a;
+  background: rgba(255, 255, 255, 0.06);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-style: italic;
+}
+
+.logoText {
+  display: grid;
+  gap: 3px;
+}
+
+.logoText strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+
+.logoText small {
+  color: rgba(255, 255, 255, 0.55);
+
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.brand > p {
+  max-width: 350px;
+  margin: 25px 0 0;
+
+  color: rgba(255, 255, 255, 0.62);
+
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.appointmentButton {
+  display: inline-flex;
+  min-height: 50px;
+
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  margin-top: 27px;
+  padding: 0 20px;
+
+  border: 1px solid #b68a45;
+  border-radius: 999px;
+
+  color: #ffffff;
+  background: #b68a45;
+
+  box-shadow: 0 14px 30px rgba(15, 10, 6, 0.2);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.appointmentButton:hover {
+  transform: translateY(-2px);
+  background: #c19551;
+
+  box-shadow: 0 18px 38px rgba(15, 10, 6, 0.28);
+}
+
+.appointmentButton span {
+  font-size: 0.95rem;
+
+  transition: transform 180ms ease;
+}
+
+.appointmentButton:hover span {
+  transform: translateX(4px);
+}
+
+/* Spalten */
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+
+.columnLabel {
+  color: #d6b57b;
+
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.column nav {
+  display: grid;
+  gap: 15px;
+}
+
+.column nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.72rem;
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    padding-left 180ms ease;
+}
+
+.column nav a span {
+  color: #cba264;
+
+  font-size: 0.78rem;
+
+  opacity: 0;
+
+  transform: translateX(-5px);
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.column nav a:hover {
+  padding-left: 4px;
+  color: #ffffff;
+}
+
+.column nav a:hover span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Kontaktdaten */
+
+.contactList {
+  display: grid;
+  gap: 20px;
+}
+
+.contactList > div {
+  display: grid;
+  gap: 5px;
+
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contactList small {
+  color: #d0aa70;
+
+  font-size: 0.53rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.contactList strong,
+.contactList a {
+  color: #ffffff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.contactList span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.68rem;
+}
+
+.contactList a {
+  transition: color 180ms ease;
+}
+
+.contactList a:hover {
+  color: #e0bd83;
+}
+
+/* CTA-Karte */
+
+.highlightCard {
+  position: relative;
+
+  align-self: stretch;
+  overflow: hidden;
+
+  padding: 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 27px;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(255, 255, 255, 0.16),
+      transparent 36%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(193, 150, 81, 0.92),
+      rgba(151, 104, 43, 0.9)
+    );
+
+  box-shadow:
+    0 24px 55px rgba(12, 8, 5, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.highlightCard::after {
+  position: absolute;
+  right: -60px;
+  bottom: -80px;
+
+  width: 210px;
+  height: 210px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+
+  content: "";
+}
+
+.highlightLabel {
+  position: relative;
+  z-index: 1;
+
+  color: rgba(255, 255, 255, 0.66);
+
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.highlightCard h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 20px 0 0;
+
+  color: #ffffff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.highlightCard h3 span {
+  display: block;
+  margin-top: 7px;
+
+  color: #f2d5a4;
+  font-style: italic;
+}
+
+.highlightCard p {
+  position: relative;
+  z-index: 1;
+
+  margin: 20px 0 0;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.75rem;
+  line-height: 1.65;
+}
+
+.highlightCard > a {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  min-height: 48px;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 25px;
+  padding: 0 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.highlightCard > a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Unterer Bereich */
+
+.divider {
+  height: 1px;
+  margin: 30px 10px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+
+  padding: 24px 12px 0;
+}
+
+.bottom p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.4);
+
+  font-size: 0.61rem;
+}
+
+.legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.legal a {
+  position: relative;
+
+  color: rgba(255, 255, 255, 0.52);
+
+  font-size: 0.61rem;
+  text-decoration: none;
+
+  transition: color 180ms ease;
+}
+
+.legal a:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  content: "";
+
+  background: rgba(214, 181, 123, 0.65);
+}
+
+.legal a:hover {
+  color: #e0bd83;
+}
+
+.glow {
+  position: absolute;
+  top: -180px;
+  right: -150px;
+  z-index: -1;
+
+  width: 480px;
+  height: 480px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(192, 146, 74, 0.16),
+    transparent 68%
+  );
+
+  pointer-events: none;
+}
+
+@media (max-width: 1050px) {
+  .main {
+    grid-template-columns: 1.2fr 0.7fr 0.9fr;
+  }
+
+  .highlightCard {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .highlightCard h3,
+  .highlightCard p,
+  .highlightCard > a {
+    margin-top: 0;
+  }
+
+  .highlightCard > a {
+    min-width: 185px;
+  }
+}
+
+@media (max-width: 800px) {
+  .main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .brand > p {
+    max-width: 560px;
+  }
+
+  .highlightCard {
+    grid-template-columns: 1fr;
+  }
+
+  .highlightCard h3,
+  .highlightCard p,
+  .highlightCard > a {
+    margin-top: 18px;
+  }
+
+  .highlightCard > a {
+    width: 100%;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr auto;
+  }
+
+  .legal {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    justify-content: flex-start;
+  }
+
+  .bottom p {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 14px 12px 18px;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 38px;
+
+    padding: 36px 24px;
+    border-radius: 28px;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
+
+  .appointmentButton {
+    width: 100%;
+  }
+
+  .highlightCard {
+    grid-column: auto;
+    padding: 25px;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    padding-inline: 5px;
+    text-align: center;
+  }
+
+  .legal {
+    grid-column: auto;
+    grid-row: auto;
+
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .bottom p {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .legal {
+    gap: 16px;
+  }
+
+  .legal a:not(:last-child)::after {
+    right: -9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appointmentButton,
+  .appointmentButton span,
+  .column nav a,
+  .column nav a span,
+  .contactList a,
+  .highlightCard > a,
+  .legal a,
+  .backToTop,
+  .backToTop span {
+    transition: none;
+  }
+}

@@ -1,0 +1,702 @@
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+
+  padding: 18px 28px;
+
+  transition: padding 220ms ease;
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: min(100%, 1260px);
+  min-height: 74px;
+
+  align-items: center;
+  gap: 34px;
+
+  margin-inline: auto;
+  padding: 10px 12px 10px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.11);
+
+  box-shadow:
+    0 16px 44px rgba(43, 32, 23, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+
+  transition:
+    min-height 220ms ease,
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.scrolled {
+  padding-top: 10px;
+}
+
+.scrolled .navbar {
+  min-height: 68px;
+
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 253, 249, 0.9);
+
+  box-shadow:
+    0 14px 36px rgba(72, 53, 32, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Logo */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 13px;
+
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.scrolled .logo {
+  color: #352a21;
+}
+
+.logoMark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+
+  place-items: center;
+
+  border: 1px solid rgba(226, 193, 132, 0.66);
+  border-radius: 50%;
+
+  color: #a77823;
+  background: rgba(255, 255, 255, 0.08);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.32rem;
+  font-style: italic;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.scrolled .logoMark {
+  color: #b68a45;
+  border-color: rgba(182, 138, 69, 0.3);
+  background: rgba(239, 229, 216, 0.66);
+}
+
+.logoText {
+  display: grid;
+  gap: 3px;
+}
+
+.logoText strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.09em;
+}
+
+.logoText small {
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.scrolled .logoText small {
+  color: #8a7968;
+}
+
+/* Desktop-Navigation */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 2.4vw, 38px);
+}
+
+.links a {
+  position: relative;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.links a::after {
+  position: absolute;
+  right: 0;
+  bottom: -9px;
+  left: 0;
+
+  height: 1px;
+  content: "";
+
+  background: #e4c487;
+
+  transform: scaleX(0);
+  transform-origin: center;
+
+  transition: transform 180ms ease;
+}
+
+.links a:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.links a:hover::after {
+  transform: scaleX(1);
+}
+
+.scrolled .links a {
+  color: #5c4b3c;
+}
+
+.scrolled .links a:hover {
+  color: #ad7d37;
+}
+
+/* Header-Aktionen */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 9px;
+}
+
+.adminButton,
+.appointmentButton {
+  display: inline-flex;
+  min-height: 52px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 20px;
+  border-radius: 999px;
+
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.adminButton {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.adminButton:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.appointmentButton {
+  border: 1px solid #b68a45;
+
+  color: #ffffff;
+  background: #b68a45;
+
+  box-shadow: 0 10px 24px rgba(66, 44, 19, 0.18);
+}
+
+.appointmentButton:hover {
+  transform: translateY(-2px);
+
+  border-color: #a77935;
+  background: #a77935;
+
+  box-shadow: 0 14px 30px rgba(66, 44, 19, 0.25);
+}
+
+.scrolled .adminButton {
+  border-color: rgba(182, 138, 69, 0.28);
+
+  color: #725735;
+  background: rgba(239, 229, 216, 0.56);
+}
+
+.scrolled .adminButton:hover {
+  border-color: rgba(182, 138, 69, 0.48);
+  background: rgba(239, 229, 216, 0.9);
+}
+
+.scrolled .appointmentButton {
+  border-color: #b68a45;
+  color: #ffffff;
+}
+
+/* Standardmäßig nur mobil sichtbar */
+
+.linkNumber,
+.mobileTop,
+.mobileActions,
+.mobileAddress,
+.menuButton,
+.backdrop {
+  display: none;
+}
+
+/* Kleine Desktop- und Tablet-Breiten */
+
+@media (max-width: 1160px) {
+  .navbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 22px;
+  }
+
+  .links {
+    gap: 18px;
+  }
+
+  .links a {
+    font-size: 0.72rem;
+  }
+
+  .adminButton,
+  .appointmentButton {
+    min-height: 48px;
+    padding-inline: 15px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .adminButton {
+    display: none;
+  }
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 860px) {
+  .header {
+    padding: 12px 14px;
+  }
+
+  .navbar {
+    grid-template-columns: 1fr auto;
+    min-height: 68px;
+
+    padding: 8px 8px 8px 14px;
+    border-radius: 20px;
+  }
+
+  .logoMark {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+  }
+
+  .logoText strong {
+    font-size: 1rem;
+  }
+
+  .logoText small {
+    font-size: 0.43rem;
+  }
+
+  .adminButton,
+  .appointmentButton {
+    display: none;
+  }
+
+  .menuButton {
+    display: grid;
+    width: 50px;
+    height: 50px;
+
+    place-content: center;
+    gap: 6px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    cursor: pointer;
+
+    transition:
+      background 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .menuButton span {
+    display: block;
+    width: 19px;
+    height: 1px;
+
+    background: #ffffff;
+
+    transition:
+      transform 200ms ease,
+      background 180ms ease;
+  }
+
+  .scrolled .menuButton {
+    border-color: rgba(182, 138, 69, 0.28);
+    background: rgba(239, 229, 216, 0.7);
+  }
+
+  .scrolled .menuButton span {
+    background: #765936;
+  }
+
+  .menuButtonOpen span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menuButtonOpen span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .navigation {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 20;
+
+    display: flex;
+    width: min(88vw, 410px);
+
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 26px;
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 28px;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.94),
+        rgba(238, 226, 209, 0.91)
+      );
+
+    box-shadow:
+      -20px 0 65px rgba(48, 35, 24, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    backdrop-filter: blur(24px) saturate(130%);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(calc(100% + 30px));
+
+    transition:
+      opacity 220ms ease,
+      visibility 220ms ease,
+      transform 280ms ease;
+  }
+
+  .navigationOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .mobileTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(182, 138, 69, 0.17);
+
+    color: #987344;
+
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .mobileClose {
+    position: relative;
+
+    display: grid;
+    width: 42px;
+    height: 42px;
+
+    place-items: center;
+
+    padding: 0;
+
+    border: 1px solid rgba(182, 138, 69, 0.22);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.54);
+
+    cursor: pointer;
+  }
+
+  .mobileClose span {
+    position: absolute;
+
+    width: 16px;
+    height: 1px;
+
+    background: #725532;
+  }
+
+  .mobileClose span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .mobileClose span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  .links {
+    display: grid;
+    gap: 0;
+    margin-top: 24px;
+  }
+
+  .links a,
+  .scrolled .links a {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+
+    min-height: 62px;
+    align-items: center;
+
+    border-bottom: 1px solid rgba(182, 138, 69, 0.13);
+
+    color: #382d24;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.38rem;
+    font-weight: 400;
+  }
+
+  .links a::after {
+    display: none;
+  }
+
+  .links a:hover,
+  .scrolled .links a:hover {
+    color: #b68a45;
+    transform: translateX(5px);
+  }
+
+  .linkNumber {
+    display: inline;
+
+    color: #b68a45;
+
+    font-family: Arial, sans-serif;
+    font-size: 0.52rem;
+    font-weight: 700;
+  }
+
+  .mobileActions {
+    display: grid;
+    gap: 10px;
+
+    margin-top: 28px;
+  }
+
+  .mobileAppointment,
+  .mobileAdmin {
+    display: flex;
+    min-height: 54px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .mobileAppointment {
+    border: 1px solid #b68a45;
+
+    color: #ffffff;
+    background: #b68a45;
+
+    box-shadow: 0 12px 28px rgba(83, 57, 25, 0.18);
+  }
+
+  .mobileAdmin {
+    border: 1px solid rgba(182, 138, 69, 0.28);
+
+    color: #725735;
+    background: rgba(255, 255, 255, 0.52);
+  }
+
+  .mobileAddress {
+    display: grid;
+    gap: 7px;
+
+    margin-top: auto;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(182, 138, 69, 0.16);
+  }
+
+  .mobileAddress span {
+    color: #987344;
+
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .mobileAddress p {
+    margin: 0;
+
+    color: #887766;
+    font-size: 0.68rem;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: block;
+
+    padding: 0;
+    border: 0;
+
+    opacity: 0;
+    background: rgba(36, 27, 20, 0.36);
+
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+
+    pointer-events: none;
+
+    transition: opacity 220ms ease;
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 8px;
+  }
+
+  .navbar {
+    min-height: 64px;
+    padding: 7px 7px 7px 12px;
+    border-radius: 18px;
+  }
+
+  .logo {
+    gap: 9px;
+  }
+
+  .logoMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logoText strong {
+    font-size: 0.94rem;
+  }
+
+  .logoText small {
+    font-size: 0.4rem;
+  }
+
+  .menuButton {
+    width: 46px;
+    height: 46px;
+  }
+
+  .navigation {
+    top: 7px;
+    right: 7px;
+    bottom: 7px;
+
+    width: calc(100% - 14px);
+
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .links a,
+  .scrolled .links a {
+    min-height: 58px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .navbar,
+  .logoMark,
+  .links a,
+  .adminButton,
+  .appointmentButton,
+  .menuButton,
+  .menuButton span,
+  .navigation,
+  .backdrop {
+    transition: none;
+  }
+}

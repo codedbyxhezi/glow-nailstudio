@@ -1,0 +1,283 @@
+.wrapper,
+.wrapper * {
+  box-sizing: border-box;
+}
+
+.wrapper {
+  position: fixed;
+  right: 10px;
+  bottom:
+    max(
+      10px,
+      env(safe-area-inset-bottom)
+    );
+  left: 10px;
+  z-index: 850;
+
+  display: none;
+
+  visibility: hidden;
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform: translateY(
+    calc(100% + 32px)
+  );
+
+  transition:
+    opacity 260ms ease,
+    visibility 260ms ease,
+    transform 320ms
+      cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visible {
+  visibility: visible;
+  opacity: 1;
+
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.82fr)
+    1px
+    minmax(0, 1.18fr);
+
+  width: min(100%, 480px);
+  min-height: 67px;
+
+  align-items: stretch;
+
+  margin-inline: auto;
+  padding: 6px;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.93),
+      rgba(239, 227, 211, 0.9)
+    );
+
+  box-shadow:
+    0 22px 55px
+      rgba(39, 26, 17, 0.27),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.98);
+
+  backdrop-filter:
+    blur(22px)
+    saturate(135%);
+  -webkit-backdrop-filter:
+    blur(22px)
+    saturate(135%);
+}
+
+.servicesButton,
+.bookingButton {
+  display: flex;
+  min-width: 0;
+
+  align-items: center;
+
+  border-radius: 999px;
+
+  text-decoration: none;
+}
+
+.servicesButton {
+  gap: 9px;
+
+  padding: 7px 10px;
+
+  color: #604a37;
+}
+
+.servicesIcon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+
+  flex: 0 0 auto;
+  place-items: center;
+
+  border: 1px solid
+    rgba(182, 138, 69, 0.22);
+  border-radius: 50%;
+
+  color: #a8793c;
+  background:
+    rgba(255, 255, 255, 0.57);
+
+  box-shadow:
+    inset 0 1px 0 #ffffff;
+
+  font-size: 0.7rem;
+}
+
+.servicesButton > span:last-child,
+.bookingButton > span:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+
+  font-size: 0.59rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.servicesButton small,
+.bookingButton small {
+  overflow: hidden;
+
+  color: #9b8877;
+
+  font-size: 0.43rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.divider {
+  align-self: center;
+
+  width: 1px;
+  height: 31px;
+
+  background: linear-gradient(
+    transparent,
+    rgba(182, 138, 69, 0.27),
+    transparent
+  );
+}
+
+.bookingButton {
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 5px 6px 5px 15px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #bd914d,
+      #a77535
+    );
+
+  box-shadow:
+    0 11px 24px
+      rgba(77, 50, 20, 0.2);
+}
+
+.bookingButton small {
+  color:
+    rgba(255, 255, 255, 0.69);
+}
+
+.arrow {
+  display: grid;
+  width: 43px;
+  height: 43px;
+
+  flex: 0 0 auto;
+  place-items: center;
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+
+  font-size: 0.92rem;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.bookingButton:active .arrow {
+  transform: translateX(3px);
+}
+
+.servicesButton:focus-visible,
+.bookingButton:focus-visible {
+  outline: 2px solid #8d632e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .wrapper {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrapper {
+    right: 7px;
+    left: 7px;
+  }
+
+  .bar {
+    min-height: 63px;
+    padding: 5px;
+  }
+
+  .servicesButton {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+
+  .servicesIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .servicesButton > span:last-child,
+  .bookingButton > span:first-child {
+    font-size: 0.54rem;
+  }
+
+  .bookingButton {
+    padding-left: 11px;
+  }
+
+  .arrow {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+@media (max-width: 340px) {
+  .servicesButton small,
+  .bookingButton small {
+    display: none;
+  }
+
+  .servicesIcon {
+    display: none;
+  }
+
+  .servicesButton {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .arrow {
+    transition: none;
+  }
+}
